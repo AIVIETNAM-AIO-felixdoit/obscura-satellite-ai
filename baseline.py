@@ -75,6 +75,7 @@ print("CV MCRMSE (site-grouped):", round(np.mean(list(rmses.values())), 5))
 # ---- shrink each target toward its train mean; weight chosen on OOF ----
 # w=0 -> constant mean prediction, w=1 -> raw model. Protects targets the
 # model cannot generalize (e.g. RMSE > constant baseline on unseen sites).
+test_raw = test_pred.copy()   # unshrunk test predictions (used by smoothing.py)
 best_w, final_rmses = {}, {}
 for t in TARGETS:
     mk = train[t].notna()

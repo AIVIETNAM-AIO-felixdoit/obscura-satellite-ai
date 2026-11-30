@@ -4,7 +4,7 @@ My solution to the **OBSCURA Satellite AI Research Challenge** (Kaggle + Devpost
 
 ![Overview](media/gallery_1_overview.png)
 
-**Best public leaderboard: 1.1174 masked MCRMSE** (down from 1.1681 for the first baseline).
+**Final private leaderboard: 0.9014 masked MCRMSE** (constant baseline 1.0158). Public LB: 1.1174.
 
 | Link | |
 | --- | --- |
@@ -41,11 +41,15 @@ Missing targets are not scored. Train, public test and private test contain **di
 
 ## Results
 
-| Version | Change | CV (site-grouped) | Public LB |
-| --- | --- | --- | --- |
-| v1 | LightGBM, 28 tabular features | 0.9176 | 1.1681 |
-| v2 | + humidity fix, stronger regularization, shrinkage | 0.9073 | 1.1561 |
-| **v3** | **+ 75 Sentinel-2 image features** | **0.8993** | **1.1174** |
+| Version | Change | CV (site-grouped) | Public LB (17%) | Private LB (83%) |
+| --- | --- | --- | --- | --- |
+| Constant | predict train mean (0) | ~1.000 | 1.1452 | 1.0158 |
+| v1 | LightGBM, 28 tabular features | 0.9176 | 1.1681 | 0.9114 |
+| v2 | + humidity fix, stronger regularization, shrinkage | 0.9073 | 1.1561 | 0.9085 |
+| **v3 (final)** | **+ 75 Sentinel-2 image features** | **0.8993** | **1.1174** | **0.9014** |
+| v4 (late, not selected) | + pseudo-site smoothing (`smoothing.py`) | 0.8972 | 1.1219 | 0.9017 |
+
+**Site-grouped CV predicted the private leaderboard almost exactly** (v3: CV 0.899 vs private 0.901), and it ranked v1 < v2 < v3 in the same order. The public LB was only 17% of the test set; it sat about 0.22 higher and was noisy. v4 grouped test rows into pseudo-sites by (elevation, slope). Those groups were impure: 81 real sites collapsed into 29 groups. Its small CV gain did not carry over to the private set.
 
 ![Per-target RMSE](media/gallery_2_rmse_chart.png)
 

@@ -57,11 +57,14 @@ def feats_one(sid):
     return f
 
 
-ids = pd.concat([pd.read_csv(f"{DATA}/train.csv", usecols=["sample_id"], dtype=str),
-                 pd.read_csv(f"{DATA}/test.csv", usecols=["sample_id"], dtype=str)])["sample_id"]
-print("chips:", len(ids), "| first shape:", tifffile.imread(f"{DATA}/images/{ids.iloc[0]}.tif").shape)
-rows = Parallel(n_jobs=-1, verbose=5)(delayed(feats_one)(s) for s in ids)
-img = pd.DataFrame(rows)
-img.to_csv("/kaggle/working/img_feats.csv", index=False)
-print(img.shape)
-print(img.describe().T[["mean", "std", "min", "max"]].head(40))
+if os.path.exists("/kaggle/working/img_feats.csv"):
+    print("img_feats.csv already exists - skipping extraction")
+else:
+    ids = pd.concat([pd.read_csv(f"{DATA}/train.csv", usecols=["sample_id"], dtype=str),
+                     pd.read_csv(f"{DATA}/test.csv", usecols=["sample_id"], dtype=str)])["sample_id"]
+    print("chips:", len(ids), "| first shape:", tifffile.imread(f"{DATA}/images/{ids.iloc[0]}.tif").shape)
+    rows = Parallel(n_jobs=-1, verbose=5)(delayed(feats_one)(s) for s in ids)
+    img = pd.DataFrame(rows)
+    img.to_csv("/kaggle/working/img_feats.csv", index=False)
+    print(img.shape)
+    print(img.describe().T[["mean", "std", "min", "max"]].head(40))

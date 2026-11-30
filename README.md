@@ -4,7 +4,7 @@ My solution to the **OBSCURA Satellite AI Research Challenge** (Kaggle + Devpost
 
 ![Overview](media/gallery_1_overview.png)
 
-**Final private leaderboard: 0.9014 masked MCRMSE** (constant baseline 1.0158). Public LB: 1.1174.
+**Final private leaderboard: 0.9014 masked MCRMSE, rank 50** (9 places higher than on the public LB; constant baseline 1.0158). Public LB: 1.1174.
 
 | Link | |
 | --- | --- |

@@ -1,0 +1,18 @@
+# Competition data and anything derived from it must not be published
+*.csv
+*.tif
+*.tiff
+*.npy
+*.parquet
+images/
+data/
+
+# Large media (video is on YouTube)
+*.mp4
+
+# Python / editor
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.claude/
